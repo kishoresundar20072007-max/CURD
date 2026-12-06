@@ -44,15 +44,15 @@ from django.shortcuts import render
 # Create your views here.
 from django.shortcuts import render
 from .models import LibraryBook
-
 def book_list(request):
     books = LibraryBook.objects.all()
     return render(request, 'book_list.html', {'books': books})
 ```
 ## OUTPUT
-(<curd 3.1.png>)
-(<curd 3.2.png>)
-(<crud 3.3.png>)
+![alt text](<curd 3.1.png>)
+![alt text](<curd 3.2.png>)
+![alt text](<crud 3.3.png>)
+
 
 ## RESULT
 
