@@ -18,40 +18,109 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 10. Run the Django development server and perform all CRUD operations through the web browser.
 
 ## PROGRAM
+
+
+## math.html
+
 ```
-models.py
-from django.db import models
 
-# Create your models 
-from django.db import models
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+<title>Area of Surface</title>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<style type="text/css">
+body {
+    background-color: #00ff11;
+}
+.edge {
+    width: 100%;
+    padding-top: 250px;
+    text-align: center;
+}
+.box {
+    display: inline-block;
+    border: thick dashed #ffffff;
+    width: 500px;
+    min-height: 300px;
+    font-size: 20px;
+    background-color: rgb(23, 53, 222);
+}
+.formelt {
+    color: rgb(9, 10, 11);
+    text-align: center;
+    margin-top: 7px;
+    margin-bottom: 6px;
+}
+h1 {
+    color: rgb(227, 176, 11);
+    padding-top: 20px;
+}
 
-class LibraryBook(models.Model):
-    book_name = models.CharField(max_length=150)
-    book_author = models.CharField(max_length=100)
-    book_price = models.IntegerField()
+</style>
+</head>
+<body>
+<div class="edge">
+    <div class="box">
+        <h1>Surface area of a Right Cylinder</h1>
+   <form method="POST">
+            {% csrf_token %}
+            <div class="formelt">
+                Radius: <input type="text" name="radius" value="{{r}}">m<br/>
+            </div>
+            <div class="formelt">
+                Height: <input type="text" name="height" value="{{h}}">m<br/>
+            </div>
+            <div class="formelt">
+                <input type="submit" value="Calculate"><br/>
+            </div>
+            <div class="formelt">
+                Area: <input type="text" name="area" value="{{area}}">m<sup>2</sup><br/>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
 
-    def __str__(self):
-        return self.book_name
-admin.py
-
-from django.contrib import admin
-from .models import LibraryBook
-
-admin.site.register(LibraryBook)
-views.py
-from django.shortcuts import render
-
-# Create your views here.
-from django.shortcuts import render
-from .models import LibraryBook
-def book_list(request):
-    books = LibraryBook.objects.all()
-    return render(request, 'book_list.html', {'books': books})
 ```
+
+## views.py
+
+```
+def surfacearea(request):
+    context = {}
+    context['area'] = "0"
+    context['r'] = "0"
+    context['h'] = "0"
+    
+    if request.method == 'POST':
+        print("POST method is used")
+        
+        print('request.POST:', request.POST)
+        
+        r = request.POST.get('radius', '0') 
+        h = request.POST.get('height', '0') 
+        print('radius =', r)
+        print('height =', h)
+        
+        area = 2 * 3.14 * int(r) * int(h) + 2*3.14*int(r)*int(r)
+        context['area'] = area
+        context['r'] = r
+        context['h'] = h
+        print('Area =', area)
+    
+    return render(request, 'mathapp/math.html', context)
+
+```
+
 ## OUTPUT
-![alt text](<curd 3.1.png>)
-![alt text](<curd 3.2.png>)
-![alt text](<crud 3.3.png>)
+
+
+
+<img width="1420" height="612" alt="CRUD" src="https://github.com/user-attachments/assets/a231c896-a3aa-4efe-9732-5bfbc985d9e6" />
 
 
 ## RESULT
